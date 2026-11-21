@@ -37,65 +37,14 @@ minetest.register_alias("mapgen_mossycobble", "default:mossycobble")
 minetest.register_alias("mapgen_stair_desert_stone", "stairs:stair_desert_stone")
 
 
--- freeminer layers
-local mg_params = {
-	layer_default_thickness = 1,
-	layer_thickness_multiplier = 1,
-	layers= {
-		{ name = "default:stone",              thickness  = 25, },
-		{ name = "default:stone_with_coal",    y_max = -1000, },
-		{ name = "default:water_source",       y_min = -3000, y_max = -70, thickness  = 3},
-		{ name = "default:stone",              y_min = -3000, y_max = -70, }, -- stone after water
-		{ name = "default:dirt",               y_min = -50,   y_max = 50, },
-		{ name = "default:desert_stone",       thickness  = 3, },
-		{ name = "default:stone_with_iron",    y_max = -2000, },
-		{ name = "default:gravel",             y_max = -1, },
-		{ name = "default:stone_with_copper",  y_max = -3000, },
-		{ name = "default:clay",               thickness  = 4, },
-		{ name = "default:stone_with_gold",    y_max = -5000, },
-		{ name = "default:lava_source",        y_max = -3000, },
-		{ name = "default:stone_with_diamond", y_max = -7000, },
-		{ name = "default:obsidian",           y_max = -5000, thickness  = 5 },
-		{ name = "default:stone",              thickness  = 20, },
-		{ name = "default:stone_with_mese",    y_max = -10000, },
-		{ name = "air",                        thickness  = 20, y_max = -500, y_min = -20000, }, --caves
-		{ name = "default:lava_source",        y_max = -20000, thickness  = 15,},
-		{ name = "default:mese",               y_max = -15000, },
-		{ name = "air",                        thickness  = 2 },
-	}
-}
-
-if core.settings:get("mg_params") == "" then
-	core.settings:set("mg_params", core.write_json(mg_params))
-end
+-- fm: Configure Freeminer mapgen layers before registering ores.
+dofile(minetest.get_modpath("freeminer") .. "/fm_mapgen_layers.lua")
+-- ===
 
 
 --
 -- Register ores
 --
-
-local coal_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 42, octaves = 3, persist = 0.7}
-local coal_threshhold = 0.2
-
-local iron_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 43, octaves = 3, persist = 0.7}
-local iron_threshhold = 0.4
-
-local mese_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 44, octaves = 3, persist = 0.7}
-local mese_threshhold = 0.7
-local mese_block_threshhold = 1.0
-
-local gold_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 45, octaves = 3, persist = 0.7}
-local gold_threshhold = 0.6
-
-local diamond_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 46, octaves = 3, persist = 0.7}
-local diamond_threshhold = 0.8
-
-local copper_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 47, octaves = 3, persist = 0.7}
-local copper_threshhold = 0.5
-
-local tin_params = {offset = 0, scale = 1, spread = {x = 100, y = 100, z = 100}, seed = 48, octaves = 3, persist = 0.7}
-local tin_threshhold = 0.5
-
 
 -- Mgv6
 
@@ -465,6 +414,9 @@ end
 -- All mapgens except mgv6
 
 function default.register_ores()
+	-- fm: Apply Freeminer ore parameters during registration.
+	local restore_ore_registration = dofile(minetest.get_modpath("freeminer") .. "/fm_mapgen_ore_parameters.lua")
+	-- ===
 
 	-- Stratum ores.
 	-- These obviously first.
@@ -661,9 +613,6 @@ function default.register_ores()
 	-- Coal
 
 	minetest.register_ore({
-		noise_params    = coal_params,
-		noise_threshold = coal_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_coal",
 		wherein        = "default:stone",
@@ -675,9 +624,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = coal_params,
-		noise_threshold = coal_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_coal",
 		wherein        = "default:stone",
@@ -689,9 +635,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = coal_params,
-		noise_threshold = coal_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_coal",
 		wherein        = "default:stone",
@@ -705,9 +648,6 @@ function default.register_ores()
 	-- Tin
 
 	minetest.register_ore({
-		noise_params    = tin_params,
-		noise_threshold = tin_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_tin",
 		wherein        = "default:stone",
@@ -719,9 +659,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = tin_params,
-		noise_threshold = tin_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_tin",
 		wherein        = "default:stone",
@@ -733,9 +670,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = tin_params,
-		noise_threshold = tin_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_tin",
 		wherein        = "default:stone",
@@ -749,9 +683,6 @@ function default.register_ores()
 	-- Copper
 
 	minetest.register_ore({
-		noise_params    = copper_params,
-		noise_threshold = copper_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_copper",
 		wherein        = "default:stone",
@@ -763,9 +694,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = copper_params,
-		noise_threshold = copper_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_copper",
 		wherein        = "default:stone",
@@ -777,9 +705,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = copper_params,
-		noise_threshold = copper_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_copper",
 		wherein        = "default:stone",
@@ -793,9 +718,6 @@ function default.register_ores()
 	-- Iron
 
 	minetest.register_ore({
-		noise_params    = iron_params,
-		noise_threshold = iron_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_iron",
 		wherein        = "default:stone",
@@ -807,9 +729,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = iron_params,
-		noise_threshold = iron_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_iron",
 		wherein        = "default:stone",
@@ -821,9 +740,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = iron_params,
-		noise_threshold = iron_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_iron",
 		wherein        = "default:stone",
@@ -837,9 +753,6 @@ function default.register_ores()
 	-- Gold
 
 	minetest.register_ore({
-		noise_params    = gold_params,
-		noise_threshold = gold_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_gold",
 		wherein        = "default:stone",
@@ -851,10 +764,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		flags          = "absheight",
-		noise_params    = gold_params,
-		noise_threshold = gold_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_gold",
 		wherein        = "default:stone",
@@ -866,10 +775,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		flags          = "absheight",
-		noise_params    = gold_params,
-		noise_threshold = gold_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_gold",
 		wherein        = "default:stone",
@@ -883,10 +788,6 @@ function default.register_ores()
 	-- Mese crystal
 
 	minetest.register_ore({
-		noise_params    = mese_params,
-		noise_threshold = mese_block_threshhold,
-
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_mese",
 		wherein        = "default:stone",
@@ -898,10 +799,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		flags          = "absheight",
-		noise_params    = mese_params,
-		noise_threshold = mese_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_mese",
 		wherein        = "default:stone",
@@ -913,10 +810,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		flags          = "absheight",
-		noise_params    = mese_params,
-		noise_threshold = mese_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_mese",
 		wherein        = "default:stone",
@@ -930,9 +823,6 @@ function default.register_ores()
 	-- Diamond
 
 	minetest.register_ore({
-		noise_params    = diamond_params,
-		noise_threshold = diamond_threshhold,
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_diamond",
 		wherein        = "default:stone",
@@ -944,11 +834,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		--flags          = "absheight",
-		noise_params    = diamond_params,
-		noise_threshold = diamond_threshhold,
-
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_diamond",
 		wherein        = "default:stone",
@@ -960,15 +845,10 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		--flags          = "absheight",
-		noise_params    = diamond_params,
-		noise_threshold = diamond_threshhold,
-
-
 		ore_type       = "scatter",
 		ore            = "default:stone_with_diamond",
 		wherein        = "default:stone",
-		clust_scarcity = 8 * 8 * 8,
+		clust_scarcity = 15 * 15 * 15,
 		clust_num_ores = 4,
 		clust_size     = 3,
 		y_max          = -2048,
@@ -978,10 +858,6 @@ function default.register_ores()
 	-- Mese block
 
 	minetest.register_ore({
-		noise_params    = mese_params,
-		noise_threshold = mese_threshhold,
-
-
 		ore_type       = "scatter",
 		ore            = "default:mese",
 		wherein        = "default:stone",
@@ -1004,10 +880,6 @@ function default.register_ores()
 	})
 
 	minetest.register_ore({
-		noise_params    = mese_params,
-		noise_threshold = mese_threshhold,
-
-
 		ore_type       = "scatter",
 		ore            = "default:mese",
 		wherein        = "default:stone",
@@ -1018,102 +890,13 @@ function default.register_ores()
 		y_min          = -31000,
 	})
 
---if minetest.settings:get("mg_name") == "indev" then
-	-- Floatlands and high mountains springs
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:water_source",
-		ore_param2     = 128,
-		wherein        = "default:stone",
-		clust_scarcity = 40*40*40,
-		clust_num_ores = 8,
-		clust_size     = 3,
-		y_min          = 0,
-		y_max          = 31000,
-	})
+	-- fm: Register additional Freeminer ores in their original order.
+	dofile(minetest.get_modpath("freeminer") .. "/fm_mapgen_ores.lua")
+	-- ===
 
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:lava_source",
-		ore_param2     = 128,
-		wherein        = "default:stone",
-		clust_scarcity = 70*70*70,
-		clust_num_ores = 5,
-		clust_size     = 2,
-		y_min          = 10000,
-		y_max          = 31000,
-	})
-
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:lava_source",
-		ore_param2     = 128,
-		wherein        = "default:stone",
-		clust_scarcity = 90*90*90,
-		clust_num_ores = 35,
-		clust_size     = 4,
-		y_min          = -31000,
-		y_max          = 10000,
-	})
-
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:sand",
-		wherein        = "default:stone",
-		clust_scarcity = 20*20*20,
-		clust_num_ores = 5*5*4,
-		clust_size     = 6,
-		y_min          = -31000,
-		y_max          = 31000,
-	})
-
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:gravel",
-		wherein        = "default:stone",
-		clust_scarcity = 25*25*25,
-		clust_num_ores = 5*5*4,
-		clust_size     = 5,
-		y_min          = -31000,
-		y_max          = 31000,
-	})
-
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:dirt",
-		wherein        = "default:stone",
-		clust_scarcity = 30*30*30,
-		clust_num_ores = 5*5*5,
-		clust_size     = 5,
-		y_min          = -31000,
-		y_max          = 31000,
-	})
-
-	-- Underground springs
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:water_source",
-		ore_param2     = 128,
-		wherein        = "default:stone",
-		clust_scarcity = 25*25*25,
-		clust_num_ores = 12,
-		clust_size     = 3,
-		y_min          = -10000,
-		y_max          = 7,
-	})
-
-	minetest.register_ore({
-		ore_type       = "scatter",
-		ore            = "default:lava_source",
-		ore_param2     = 128,
-		wherein        = "default:stone",
-		clust_scarcity = 35*35*35,
-		clust_num_ores = 5,
-		clust_size     = 2,
-		y_min          = -31000,
-		y_max          = -100,
-	})
---end
+	-- fm: Restore the registration function for other mods.
+	restore_ore_registration()
+	-- ===
 
 end
 

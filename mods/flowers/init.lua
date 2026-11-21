@@ -15,7 +15,6 @@ local S = minetest.get_translator("flowers")
 -- Map Generation
 
 dofile(minetest.get_modpath("flowers") .. "/mapgen.lua")
-dofile(minetest.get_modpath("flowers") .. "/moonflower.lua")
 
 
 --

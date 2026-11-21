@@ -60,6 +60,27 @@ if flowing_sand_disable >= 1 then
     flowing_sand_liquid_drop = 0
 end
 
+-- Properties registered by the default and farming mods.
+core.register_alias("default:dirt_dry", "default:dry_dirt")
+core.register_alias("default:dirt_dry_grass", "default:dirt_with_dry_grass")
+
+for _, tool in ipairs({"pick", "shovel", "axe", "sword"}) do
+    add_groups("default:" .. tool .. "_mese", {wield_light = 5})
+end
+
+for _, name in ipairs({"farming:soil", "farming:soil_wet",
+                       "farming:desert_sand_soil", "farming:desert_sand_soil_wet"}) do
+    local groups = {liquid_drop = flowing_sand_liquid_drop, weight = 2000}
+    if name == "farming:soil" or name == "farming:soil_wet" then
+        groups.melt = 55
+    end
+    update_node(name, groups, {
+        leveled = flowing_sand_leveled,
+        liquidtype = flowing_sand_disable == 1 and "none" or "flowing",
+        paramtype2 = flowing_sand_paramtype2,
+    })
+end
+
 local water_pressure = 64
 local lava_pressure = 24
 local steam_weight = -100

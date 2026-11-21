@@ -82,7 +82,7 @@ end
 -- Node will be called stairs:stair_<subname>
 
 function stairs.register_stair(subname, recipeitem, groups, images, description,
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 	local def = minetest.registered_nodes[recipeitem] or {}
 	local stair_images = set_textures(images, worldaligntex)
 	local new_groups = table.copy(groups)
@@ -98,7 +98,6 @@ function stairs.register_stair(subname, recipeitem, groups, images, description,
 		paramtype = "light",
 		paramtype2 = "facedir",
 		is_ground_content = false,
-		melt = melt,
 		groups = new_groups,
 		sounds = sounds or def.sounds,
 		node_box = {
@@ -166,7 +165,7 @@ end
 -- Node will be called stairs:slab_<subname>
 
 function stairs.register_slab(subname, recipeitem, groups, images, description,
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 	local def = minetest.registered_nodes[recipeitem] or {}
 	local slab_images = set_textures(images, worldaligntex)
 	local new_groups = table.copy(groups)
@@ -182,7 +181,6 @@ function stairs.register_slab(subname, recipeitem, groups, images, description,
 		paramtype = "light",
 		paramtype2 = "facedir",
 		is_ground_content = false,
-		melt = melt,
 		groups = new_groups,
 		sounds = sounds or def.sounds,
 		node_box = {
@@ -290,7 +288,7 @@ end
 -- Node will be called stairs:stair_inner_<subname>
 
 function stairs.register_stair_inner(subname, recipeitem, groups, images,
-		description, sounds, worldaligntex, full_description, melt)
+		description, sounds, worldaligntex, full_description)
 	local def = minetest.registered_nodes[recipeitem] or {}
 	local stair_images = set_textures(images, worldaligntex)
 	local new_groups = table.copy(groups)
@@ -313,7 +311,6 @@ function stairs.register_stair_inner(subname, recipeitem, groups, images,
 		is_ground_content = false,
 		groups = new_groups,
 		sounds = sounds or def.sounds,
-		melt = melt,
 		node_box = {
 			type = "fixed",
 			fixed = {
@@ -362,7 +359,7 @@ end
 -- Node will be called stairs:stair_outer_<subname>
 
 function stairs.register_stair_outer(subname, recipeitem, groups, images,
-		description, sounds, worldaligntex, full_description, melt)
+		description, sounds, worldaligntex, full_description)
 	local def = minetest.registered_nodes[recipeitem] or {}
 	local stair_images = set_textures(images, worldaligntex)
 	local new_groups = table.copy(groups)
@@ -385,7 +382,6 @@ function stairs.register_stair_outer(subname, recipeitem, groups, images,
 		is_ground_content = false,
 		groups = new_groups,
 		sounds = sounds or def.sounds,
-		melt = melt,
 		node_box = {
 			type = "fixed",
 			fixed = {
@@ -433,28 +429,28 @@ end
 
 function stairs.register_stair_and_slab(subname, recipeitem, groups, images,
 		desc_stair, desc_slab, sounds, worldaligntex,
-		desc_stair_inner, desc_stair_outer, melt)
+		desc_stair_inner, desc_stair_outer)
 	stairs.register_stair(subname, recipeitem, groups, images, desc_stair,
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 	stairs.register_stair_inner(subname, recipeitem, groups, images,
-		desc_stair, sounds, worldaligntex, desc_stair_inner, melt)
+		desc_stair, sounds, worldaligntex, desc_stair_inner)
 	stairs.register_stair_outer(subname, recipeitem, groups, images,
-		desc_stair, sounds, worldaligntex, desc_stair_outer, melt)
+		desc_stair, sounds, worldaligntex, desc_stair_outer)
 	stairs.register_slab(subname, recipeitem, groups, images, desc_slab,
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 end
 
 -- Local function so we can apply translations
 local function my_register_stair_and_slab(subname, recipeitem, groups, images,
-		desc_stair, desc_slab, sounds, worldaligntex, melt)
+		desc_stair, desc_slab, sounds, worldaligntex)
 	stairs.register_stair(subname, recipeitem, groups, images, S(desc_stair),
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 	stairs.register_stair_inner(subname, recipeitem, groups, images, "",
-		sounds, worldaligntex, T("Inner " .. desc_stair), melt)
+		sounds, worldaligntex, T("Inner " .. desc_stair))
 	stairs.register_stair_outer(subname, recipeitem, groups, images, "",
-		sounds, worldaligntex, T("Outer " .. desc_stair), melt)
+		sounds, worldaligntex, T("Outer " .. desc_stair))
 	stairs.register_slab(subname, recipeitem, groups, images, S(desc_slab),
-		sounds, worldaligntex, melt)
+		sounds, worldaligntex)
 end
 
 
@@ -518,145 +514,133 @@ my_register_stair_and_slab(
 my_register_stair_and_slab(
 	"stone",
 	"default:stone",
-	{cracky = 3, melt = 3000},
+	{cracky = 3},
 	{"default_stone.png"},
 	"Stone Stair",
 	"Stone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"cobble",
 	"default:cobble",
-	{cracky = 3, melt = 3000},
+	{cracky = 3},
 	{"default_cobble.png"},
 	"Cobblestone Stair",
 	"Cobblestone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"mossycobble",
 	"default:mossycobble",
-	{cracky = 3, melt = 3000},
+	{cracky = 3},
 	{"default_mossycobble.png"},
 	"Mossy Cobblestone Stair",
 	"Mossy Cobblestone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"stonebrick",
 	"default:stonebrick",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_stone_brick.png"},
 	"Stone Brick Stair",
 	"Stone Brick Slab",
 	default.node_sound_stone_defaults(),
 	false
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"stone_block",
 	"default:stone_block",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_stone_block.png"},
 	"Stone Block Stair",
 	"Stone Block Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"desert_stone",
 	"default:desert_stone",
-	{cracky = 3, melt = 3000},
+	{cracky = 3},
 	{"default_desert_stone.png"},
 	"Desert Stone Stair",
 	"Desert Stone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"desert_cobble",
 	"default:desert_cobble",
-	{cracky = 3, melt = 3000},
+	{cracky = 3},
 	{"default_desert_cobble.png"},
 	"Desert Cobblestone Stair",
 	"Desert Cobblestone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"desert_stonebrick",
 	"default:desert_stonebrick",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_desert_stone_brick.png"},
 	"Desert Stone Brick Stair",
 	"Desert Stone Brick Slab",
 	default.node_sound_stone_defaults(),
 	false
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"desert_stone_block",
 	"default:desert_stone_block",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_desert_stone_block.png"},
 	"Desert Stone Block Stair",
 	"Desert Stone Block Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"sandstone",
 	"default:sandstone",
-	{crumbly = 1, cracky = 3, melt = 3000},
+	{crumbly = 1, cracky = 3},
 	{"default_sandstone.png"},
 	"Sandstone Stair",
 	"Sandstone Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"sandstonebrick",
 	"default:sandstonebrick",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_sandstone_brick.png"},
 	"Sandstone Brick Stair",
 	"Sandstone Brick Slab",
 	default.node_sound_stone_defaults(),
 	false
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"sandstone_block",
 	"default:sandstone_block",
-	{cracky = 2, melt = 3000},
+	{cracky = 2},
 	{"default_sandstone_block.png"},
 	"Sandstone Block Stair",
 	"Sandstone Block Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
@@ -728,61 +712,56 @@ my_register_stair_and_slab(
 my_register_stair_and_slab(
 	"obsidian",
 	"default:obsidian",
-	{cracky = 1, level = 2, melt = 5000},
+	{cracky = 1, level = 2},
 	{"default_obsidian.png"},
 	"Obsidian Stair",
 	"Obsidian Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"obsidianbrick",
 	"default:obsidianbrick",
-	{cracky = 1, level = 2, melt = 5000},
+	{cracky = 1, level = 2},
 	{"default_obsidian_brick.png"},
 	"Obsidian Brick Stair",
 	"Obsidian Brick Slab",
 	default.node_sound_stone_defaults(),
 	false
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"obsidian_block",
 	"default:obsidian_block",
-	{cracky = 1, level = 2, melt = 5000},
+	{cracky = 1, level = 2},
 	{"default_obsidian_block.png"},
 	"Obsidian Block Stair",
 	"Obsidian Block Slab",
 	default.node_sound_stone_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"brick",
 	"default:brick",
-	{cracky = 3, melt = 4000},
+	{cracky = 3},
 	{"default_brick.png"},
 	"Brick Stair",
 	"Brick Slab",
 	default.node_sound_stone_defaults(),
 	false
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"steelblock",
 	"default:steelblock",
-	{cracky = 1, level = 2, melt = 1400},
+	{cracky = 1, level = 2},
 	{"default_steel_block.png"},
 	"Steel Block Stair",
 	"Steel Block Slab",
 	default.node_sound_metal_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
@@ -799,61 +778,56 @@ my_register_stair_and_slab(
 my_register_stair_and_slab(
 	"copperblock",
 	"default:copperblock",
-	{cracky = 1, level = 2, melt = 1084},
+	{cracky = 1, level = 2},
 	{"default_copper_block.png"},
 	"Copper Block Stair",
 	"Copper Block Slab",
 	default.node_sound_metal_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"bronzeblock",
 	"default:bronzeblock",
-	{cracky = 1, level = 2, melt = 1000},
+	{cracky = 1, level = 2},
 	{"default_bronze_block.png"},
 	"Bronze Block Stair",
 	"Bronze Block Slab",
 	default.node_sound_metal_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"goldblock",
 	"default:goldblock",
-	{cracky = 1, melt = 1063},
+	{cracky = 1},
 	{"default_gold_block.png"},
 	"Gold Block Stair",
 	"Gold Block Slab",
 	default.node_sound_metal_defaults(),
 	true
-	, "default:lava_flowing"
 )
 
 my_register_stair_and_slab(
 	"ice",
 	"default:ice",
-	{cracky = 3, cools_lava = 1, slippery = 3, melt = 3},
+	{cracky = 3, cools_lava = 1, slippery = 3},
 	{"default_ice.png"},
 	"Ice Stair",
 	"Ice Slab",
 	default.node_sound_ice_defaults(),
 	true
-	, "default:water_source"
 )
 
 my_register_stair_and_slab(
 	"snowblock",
 	"default:snowblock",
-	{crumbly = 3, cools_lava = 1, snowy = 1, slippery = 2, melt = 3},
+	{crumbly = 3, cools_lava = 1, snowy = 1},
 	{"default_snow.png"},
 	"Snow Block Stair",
 	"Snow Block Slab",
 	default.node_sound_snow_defaults(),
 	true
-	, "default:water_source"
 )
 
 -- Glass stair nodes need to be registered individually to utilize specialized textures.

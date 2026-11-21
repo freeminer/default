@@ -95,7 +95,7 @@ minetest.register_tool("default:pick_mese", {
 		damage_groups = {fleshy=5},
 	},
 	sound = {breaks = "default_tool_breaks"},
-	groups = {pickaxe = 1, wield_light=5}
+	groups = {pickaxe = 1}
 })
 
 minetest.register_tool("default:pick_diamond", {
@@ -194,7 +194,7 @@ minetest.register_tool("default:shovel_mese", {
 		damage_groups = {fleshy=4},
 	},
 	sound = {breaks = "default_tool_breaks"},
-	groups = {shovel = 1, wield_light=5}
+	groups = {shovel = 1}
 })
 
 minetest.register_tool("default:shovel_diamond", {
@@ -289,7 +289,7 @@ minetest.register_tool("default:axe_mese", {
 		damage_groups = {fleshy=6},
 	},
 	sound = {breaks = "default_tool_breaks"},
-	groups = {axe = 1, wield_light=5}
+	groups = {axe = 1}
 })
 
 minetest.register_tool("default:axe_diamond", {
@@ -383,7 +383,7 @@ minetest.register_tool("default:sword_mese", {
 		damage_groups = {fleshy=7},
 	},
 	sound = {breaks = "default_tool_breaks"},
-	groups = {sword = 1, wield_light=5}
+	groups = {sword = 1}
 })
 
 minetest.register_tool("default:sword_diamond", {

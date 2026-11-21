@@ -37,7 +37,6 @@ minetest.register_node("default:torch", {
 	liquids_pointable = false,
 	light_source = 12,
 	groups = {choppy=2, dig_immediate=3, flammable=1, attached_node=1, torch=1},
-
 	drop = "default:torch",
 	selection_box = {
 		type = "wallmounted",

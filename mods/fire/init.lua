@@ -51,8 +51,7 @@ local fire_node = {
 	sunlight_propagates = true,
 	floodable = true,
 	damage_per_second = 4,
-	groups = {igniter = 2, dig_immediate = 3, fire = 1 , hot = 200, wield_light = 13, drop_by_liquid = 1},
-	waving = 1,
+	groups = {igniter = 2, dig_immediate = 3, fire = 1},
 	drop = "",
 	on_flood = flood_flame
 }
@@ -80,6 +79,10 @@ local permanent_fire_node = table.copy(fire_node)
 permanent_fire_node.description = S("Permanent Fire")
 
 minetest.register_node("fire:permanent_flame", permanent_fire_node)
+
+-- fm: Freeminer flame properties and additional fire behavior.
+local fm_fire = dofile(minetest.get_modpath("freeminer") .. "/fm_fire.lua")
+-- ===
 
 -- Flint and Steel
 minetest.register_tool("fire:flint_and_steel", {
@@ -317,80 +320,13 @@ if fire_enabled then
 		end
 	})
 
-	minetest.register_abm({
-		label = "Remove stale flame",
-		nodenames = {"fire:basic_flame"},
-		neighbors = "air",
-		interval = 600,
-		chance = 10,
-		catch_up = false,
-		action = function(pos, node, active_object_count, active_object_count_wider)
-			minetest.remove_node(pos)
-		end
-	})
+	-- fm: Register Freeminer stale-flame cleanup when fire is enabled.
+	fm_fire.register_stale_flame()
+	-- ===
 
 end
 
 
--- Rarely ignite things from far
-
---[[ Currently disabled to reduce the chance of uncontrollable spreading
-	fires that disrupt servers. Also for less lua processing load.
-
-minetest.register_abm({
-	nodenames = {"group:igniter"},
-	neighbors = {"air"},
-	interval = 5,
-	chance = 10,
-	action = function(pos, node, active_object_count, active_object_count_wider)
-		local reg = minetest.registered_nodes[node.name]
-		if not reg or not reg.groups.igniter or reg.groups.igniter < 2 then
-			return
-		end
-		local d = reg.groups.igniter
-		local p = minetest.find_node_near(pos, d, {"group:flammable"})
-		if p then
-			-- If there is water or stuff like that around flame, don't ignite
-			if fire.flame_should_extinguish(p) then
-				return
-			end
-			local p2 = fire.find_pos_for_flame_around(p)
-			if p2 then
-				minetest.set_node(p2, {name = "fire:basic_flame"})
-			end
-		end
-	end,
-})
---]]
-
--- too hot
-if default.weather then
-minetest.register_abm({
-	nodenames = {"group:flammable"},
-	interval = 5,
-	chance = 5,
-	action = function(p0, node, _, _)
-		-- If there is water or stuff like that around flame, don't ignite
-		if core.get_heat(p0) < 500 then return end
-
-		if default.weather then
-			local humidity = core.get_humidity(p0)
-			if humidity > 55 and math.random(55, humidity) >= 60 then
-				return
-			end
-		end
-
-		if minetest.find_node_near(p0, 1, {"group:puts_out_fire"}) then
-			return
-		end
-
-		--local p = fire.find_pos_for_flame_around(p0)
-		local p = minetest.find_node_near(p0, 1, {"air"})
-		if p then
-			minetest.set_node(p, {name="fire:basic_flame"})
-			fire.update_sounds_around(p)
-		end
-	end,
-})
-end
-
+-- fm: Register heat-driven ignition.
+fm_fire.register_hot_ignition()
+-- ===

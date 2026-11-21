@@ -3,20 +3,6 @@
 -- support for MT game translation.
 local S = farming.get_translator
 
-local flowing_sand_type = "flowing"
-local flowing_sand_leveled = 1
-local flowing_sand_paramtype2 = "leveled"
-local flowing_sand_liquid_drop = 1
-if tonumber(minetest.settings:get("flowing_sand_disable") or 0) == 1 then
-	flowing_sand_type = "none"
-	flowing_sand_leveled = 0
-	flowing_sand_paramtype2 = "none"
-end
-if tonumber(minetest.settings:get("flowing_sand_disable") or 0) >= 1 then
-	flowing_sand_liquid_drop = 0
-end
-
-
 minetest.override_item("default:dirt", {
 	soil = {
 		base = "default:dirt",
@@ -77,10 +63,7 @@ minetest.register_node("farming:soil", {
 	description = S("Soil"),
 	tiles = {"default_dirt.png^farming_soil.png", "default_dirt.png"},
 	drop = "default:dirt",
-	leveled = flowing_sand_leveled,
-	liquidtype = flowing_sand_type,
-	paramtype2 = flowing_sand_paramtype2,
-	groups = {crumbly=3, not_in_creative_inventory=1, soil=2, grassland = 1, field = 1, melt=55, liquid_drop=flowing_sand_liquid_drop, weight=2000},
+	groups = {crumbly=3, not_in_creative_inventory=1, soil=2, grassland = 1, field = 1},
 	sounds = default.node_sound_dirt_defaults(),
 	soil = {
 		base = "default:dirt",
@@ -93,10 +76,7 @@ minetest.register_node("farming:soil_wet", {
 	description = S("Wet Soil"),
 	tiles = {"default_dirt.png^farming_soil_wet.png", "default_dirt.png^farming_soil_wet_side.png"},
 	drop = "default:dirt",
-	leveled = flowing_sand_leveled,
-	liquidtype = flowing_sand_type,
-	paramtype2 = flowing_sand_paramtype2,
-	groups = {crumbly=3, not_in_creative_inventory=1, soil=3, wet = 1, grassland = 1, field = 1, melt=55, liquid_drop=flowing_sand_liquid_drop, weight=2000},
+	groups = {crumbly=3, not_in_creative_inventory=1, soil=3, wet = 1, grassland = 1, field = 1},
 	sounds = default.node_sound_dirt_defaults(),
 	soil = {
 		base = "default:dirt",
@@ -132,7 +112,7 @@ minetest.register_node("farming:dry_soil_wet", {
 })
 
 minetest.override_item("default:desert_sand", {
-	groups = {crumbly=3, falling_node=1, sand=1, soil = 1, liquid_drop=flowing_sand_liquid_drop, weight=2000},
+	groups = {crumbly=3, falling_node=1, sand=1, soil = 1},
 	soil = {
 		base = "default:desert_sand",
 		dry = "farming:desert_sand_soil",
@@ -143,10 +123,7 @@ minetest.register_node("farming:desert_sand_soil", {
 	description = S("Desert Sand Soil"),
 	drop = "default:desert_sand",
 	tiles = {"farming_desert_sand_soil.png", "default_desert_sand.png"},
-	leveled = flowing_sand_leveled,
-	liquidtype = flowing_sand_type,
-	paramtype2 = flowing_sand_paramtype2,
-	groups = {crumbly=3, not_in_creative_inventory = 1, falling_node=1, sand=1, soil = 2, desert = 1, field = 1, liquid_drop=flowing_sand_liquid_drop, weight=2000},
+	groups = {crumbly=3, not_in_creative_inventory = 1, falling_node=1, sand=1, soil = 2, desert = 1, field = 1},
 	sounds = default.node_sound_sand_defaults(),
 	soil = {
 		base = "default:desert_sand",
@@ -159,10 +136,7 @@ minetest.register_node("farming:desert_sand_soil_wet", {
 	description = S("Wet Desert Sand Soil"),
 	drop = "default:desert_sand",
 	tiles = {"farming_desert_sand_soil_wet.png", "farming_desert_sand_soil_wet_side.png"},
-	leveled = flowing_sand_leveled,
-	liquidtype = flowing_sand_type,
-	paramtype2 = flowing_sand_paramtype2,
-	groups = {crumbly=3, falling_node=1, sand=1, not_in_creative_inventory=1, soil=3, wet = 1, desert = 1, field = 1, liquid_drop=flowing_sand_liquid_drop, weight=2000},
+	groups = {crumbly=3, falling_node=1, sand=1, not_in_creative_inventory=1, soil=3, wet = 1, desert = 1, field = 1},
 	sounds = default.node_sound_sand_defaults(),
 	soil = {
 		base = "default:desert_sand",

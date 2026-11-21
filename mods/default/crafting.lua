@@ -1,35 +1,35 @@
 -- mods/default/crafting.lua
 
 minetest.register_craft({
-	output = 'default:wood 8',
+	output = "default:wood 4",
 	recipe = {
 		{"default:tree"},
 	}
 })
 
 minetest.register_craft({
-	output = 'default:junglewood 8',
+	output = "default:junglewood 4",
 	recipe = {
 		{"default:jungletree"},
 	}
 })
 
 minetest.register_craft({
-	output = 'default:pine_wood 8',
+	output = "default:pine_wood 4",
 	recipe = {
 		{"default:pine_tree"},
 	}
 })
 
 minetest.register_craft({
-	output = 'default:acacia_wood 8',
+	output = "default:acacia_wood 4",
 	recipe = {
 		{"default:acacia_tree"},
 	}
 })
 
 minetest.register_craft({
-	output = 'default:aspen_wood 8',
+	output = "default:aspen_wood 4",
 	recipe = {
 		{"default:aspen_tree"},
 	}
@@ -145,7 +145,7 @@ minetest.register_craft({
 })
 
 minetest.register_craft({
-	output = 'default:sandstone 2',
+	output = "default:sandstone",
 	recipe = {
 		{"default:sand", "default:sand"},
 		{"default:sand", "default:sand"},
@@ -153,7 +153,7 @@ minetest.register_craft({
 })
 
 minetest.register_craft({
-	output = 'default:sand 2',
+	output = "default:sand 4",
 	recipe = {
 		{"default:sandstone"},
 	}

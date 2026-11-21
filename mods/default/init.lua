@@ -81,7 +81,9 @@ dofile(default_path.."/torch.lua")
 dofile(default_path.."/tools.lua")
 dofile(default_path.."/item_entity.lua")
 dofile(default_path.."/craftitems.lua")
-dofile(default_path.."/crafting.lua")
+-- fm: Customize default recipes as they are registered.
+dofile(minetest.get_modpath("freeminer").."/fm_crafting.lua")
+-- ===
 dofile(default_path.."/mapgen.lua")
 dofile(default_path.."/chat.lua")
 dofile(default_path.."/aliases.lua")
