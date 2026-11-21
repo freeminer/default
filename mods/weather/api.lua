@@ -1,6 +1,6 @@
 local CYCLE = 8 -- Time period of cyclic clouds update in seconds
 
-weather = weather or {}
+weather = {}
 
 -- default implementation is empty
 function weather.get(player)

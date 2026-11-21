@@ -1,6 +1,3 @@
-
-dofile(core.get_modpath("weather") .. "/weather.lua")
-
 -- Always load the API
 dofile(minetest.get_modpath(minetest.get_current_modname()) .. "/api.lua")
 
@@ -11,7 +8,7 @@ if minetest.settings:get_bool("enable_weather") == false then
 end
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
-if mg_name == "indev" or mg_name == "v6" or mg_name == "singlenode" then
+if mg_name == "v6" or mg_name == "singlenode" then
 	-- set a default shadow intensity for mgv6 and singlenode
 	minetest.register_on_joinplayer(function(player)
 		player:set_lighting({
@@ -20,13 +17,23 @@ if mg_name == "indev" or mg_name == "v6" or mg_name == "singlenode" then
 			volumetric_light = { strength = 0.2 },
 		})
 	end)
-end
 
-local cloud_height = tonumber(core.settings:get("cloud_height")) or weather.cloud_height or 120
+	return
+end
 
 -- Default implementation for noise based cloud appearance
 
 local TSCALE = 600 -- Time scale of noise variation in seconds
+
+local np_density = {
+	offset = 0.5,
+	scale = 0.5,
+	spread = {x = TSCALE, y = TSCALE, z = TSCALE},
+	seed = 813,
+	octaves = 1,
+	persist = 0,
+	lacunarity = 2,
+}
 
 local np_thickness = {
 	offset = 0.5,
@@ -58,6 +65,7 @@ local np_speedz = {
 	lacunarity = 2,
 }
 
+local nobj_density = nil
 local nobj_thickness = nil
 local nobj_speedx = nil
 local nobj_speedz = nil
@@ -82,29 +90,35 @@ function weather.get(player)
 	-- Adjusted time in seconds
 	local time = math.floor(minetest.get_gametime() - t_offset)
 
+	nobj_density = nobj_density or minetest.get_perlin(np_density)
 	nobj_thickness = nobj_thickness or minetest.get_perlin(np_thickness)
 	nobj_speedx = nobj_speedx or minetest.get_perlin(np_speedx)
 	nobj_speedz = nobj_speedz or minetest.get_perlin(np_speedz)
 
+	local n_density = nobj_density:get_2d({x = time, y = 0}) -- 0 to 1
 	local n_thickness = nobj_thickness:get_2d({x = time, y = 0}) -- 0 to 1
 	local n_speedx = nobj_speedx:get_2d({x = time, y = 0}) -- -1 to 1
 	local n_speedz = nobj_speedz:get_2d({x = time, y = 0}) -- -1 to 1
 
 	-- Fallback to mid-value 50 for very old worlds
-	-- local humid = minetest.get_humidity(player:get_pos()) or 50
-	local ppos = player:get_pos()
-	local cloud_pos = {x = ppos.x, y = cloud_height, z = ppos.z}
-	local humid = minetest.get_humidity(cloud_pos) or 50
-	local density = weather.cloud_cover(cloud_pos, humid)
-	local speed = weather.cloud_speed(cloud_pos)
+	local humid = minetest.get_humidity(player:get_pos()) or 50
+	-- Default and classic density value is 0.4, make this happen
+	-- at humidity midvalue 50 when n_density is at midvalue 0.5.
+	-- density_max = 0.25 at humid = 0.
+	-- density_max = 0.8 at humid = 50.
+	-- density_max = 1.35 at humid = 100.
+	local density_max = 0.8 + ((humid - 50) / 50) * 0.55
+	-- Range limit density_max to always have occasional
+	-- small scattered clouds at extreme low humidity.
+	local density = rangelim(density_max, 0.2, 1.0) * n_density
 
 	return {
 		clouds = {
 			density = density,
 			thickness = math.max(math.floor(
-				rangelim(12 + 28 * density, 4, 32) * n_thickness
+				rangelim(32 * humid / 100, 8, 32) * n_thickness
 				), 2),
-			speed = {x = speed.x + n_speedx, z = speed.z + n_speedz},
+			speed = {x = n_speedx * 4, z = n_speedz * 4},
 		},
 		lighting = {
 			shadows = { intensity = 0.7 * (1 - density) },
@@ -113,16 +127,3 @@ function weather.get(player)
 		}
 	}
 end
-
--- Bad place for footsteps
-core.register_globalstep(function(dtime)
-	for _, player in ipairs(core.get_connected_players()) do
-		local ppos = player:get_pos()
-		local pos = addvectors(ppos, {x=0, y=-1, z=0})
-		local node = core.get_node(pos)
-		if node.name == "default:dirt_with_grass" then
-			node.name = "default:dirt_with_grass_footsteps"
-			core.set_node(pos, node, 2)
-		end
-	end
-end)
