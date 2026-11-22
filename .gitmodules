@@ -40,6 +40,3 @@
 [submodule "mods/signs_lib"]
 	path = mods/signs_lib
 	url = https://github.com/mt-mods/signs_lib.git
-[submodule "mods/freeminer"]
-	path = mods/freeminer
-	url = https://github.com/freeminer/mod-freeminer.git
