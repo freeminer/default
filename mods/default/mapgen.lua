@@ -1896,6 +1896,13 @@ function default.register_decorations()
 				seed = 2685,
 				octaves = 3,
 				persist = 0.7
+				-- fm: regional emergent jungle groves
+				,
+				far_scale = 1.5,
+				far_scale_period = 83000,
+				far_scale_reset = 30000,
+				far_scale_start = 0,
+				-- ===
 			},
 			biomes = {"rainforest"},
 			y_max = 32,
@@ -1979,6 +1986,13 @@ function default.register_decorations()
 			seed = 2,
 			octaves = 3,
 			persist = 0.66
+			-- fm: regional pine forest variation
+			,
+			far_scale = 1.18,
+			far_scale_period = 103000,
+			far_scale_reset = 35000,
+			far_scale_start = 31000,
+			-- ===
 		},
 		biomes = {"taiga", "coniferous_forest"},
 		y_max = 31000,
@@ -1999,6 +2013,13 @@ function default.register_decorations()
 			seed = 2,
 			octaves = 3,
 			persist = 0.66
+			-- fm: match the tall pine profile
+			,
+			far_scale = 1.18,
+			far_scale_period = 103000,
+			far_scale_reset = 35000,
+			far_scale_start = 31000,
+			-- ===
 		},
 		biomes = {"taiga", "coniferous_forest"},
 		y_max = 31000,
@@ -2244,6 +2265,12 @@ function default.register_decorations()
 			seed = 697,
 			octaves = 3,
 			persist = 0.7,
+			-- fm: regional foraging patches
+			far_scale = 1.25,
+			far_scale_period = 73000,
+			far_scale_reset = 25000,
+			far_scale_start = 31000,
+			-- ===
 		},
 		biomes = {"grassland", "snowy_grassland"},
 		y_max = 31000,
