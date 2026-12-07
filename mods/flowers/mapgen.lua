@@ -174,7 +174,7 @@ end
 --
 
 local mg_name = minetest.get_mapgen_setting("mg_name")
-if mg_name == "v6" or mg_name == "indev" then
+if mg_name == "v6" or mg_name == "v6_1" then
 	flowers.register_mgv6_decorations()
 else
 	flowers.register_decorations()

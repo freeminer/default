@@ -577,7 +577,7 @@ local function register_sapling_growth(nodename, grow)
 	default.register_sapling_growth("default:" .. nodename, {grow = grow})
 end
 
-if minetest.get_mapgen_setting("mg_name") == "v6" or minetest.get_mapgen_setting("mg_name") == "indev" then
+if minetest.get_mapgen_setting("mg_name") == "v6" or minetest.get_mapgen_setting("mg_name") == "v6_1" then
 	register_sapling_growth("sapling", function(pos)
 		default.grow_tree(pos, random(1, 4) == 1)
 	end)
