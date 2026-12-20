@@ -1,42 +1,56 @@
 [submodule "mods/heads"]
 	path = mods/heads
 	url = https://github.com/HybridDog/heads.git
+	branch = master
 [submodule "mods/3d_armor"]
 	path = mods/3d_armor
 	url = https://github.com/stujones11/minetest-3d_armor.git
+	branch = master
 [submodule "mods/protector"]
 	path = mods/protector
 	url = https://codeberg.org/tenplus1/protector.git
+	branch = master
 [submodule "mods/mobs_redo"]
 	path = mods/mobs_redo
 	url = https://codeberg.org/tenplus1/mobs_redo.git
+	branch = master
 [submodule "mods/mobs_animal"]
 	path = mods/mobs_animal
 	url = https://codeberg.org/tenplus1/mobs_animal.git
+	branch = master
 [submodule "mods/mobs_monster"]
 	path = mods/mobs_monster
 	url = https://codeberg.org/tenplus1/mobs_monster.git
+	branch = master
 [submodule "mods/mobs_npc"]
 	path = mods/mobs_npc
 	url = https://codeberg.org/tenplus1/mobs_npc.git
+	branch = master
 [submodule "mods/pbj_pup"]
 	path = mods/pbj_pup
 	url = https://codeberg.org/tenplus1/pbj_pup.git
+	branch = master
 [submodule "mods/mob_horse"]
 	path = mods/mob_horse
 	url = https://codeberg.org/tenplus1/mob_horse.git
+	branch = master
 [submodule "mods/mobs_water"]
 	path = mods/mobs_water
 	url = https://codeberg.org/tenplus1/mobs_water
+	branch = master
 [submodule "mods/mobs_sky"]
 	path = mods/mobs_sky
 	url = https://codeberg.org/tenplus1/mobs_sky.git
+	branch = master
 [submodule "mods/volumetric-lighting"]
 	path = mods/volumetric-lighting
 	url = https://github.com/rollerozxa/volumetric-lighting.git
+	branch = master
 [submodule "mods/marinara"]
 	path = mods/marinara
 	url = https://github.com/Skandarella/marinara.git
+	branch = main
 [submodule "mods/signs_lib"]
 	path = mods/signs_lib
 	url = https://github.com/mt-mods/signs_lib.git
+	branch = master
